@@ -1,5 +1,5 @@
 import { toPng } from 'html-to-image'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { JsonEditorPanel } from './components/JsonEditorPanel'
 import {
   type CellEditValue,
@@ -15,10 +15,7 @@ import {
   type TimetableData,
 } from './lib/timetable'
 
-function parseCellKey(cellKey: string): {
-  dayOfWeek: DayOfWeek
-  timeSlot: TimeSlot
-} {
+const parseCellKey = (cellKey: string) => {
   const [dayOfWeek, timeSlot] = cellKey.split('-')
 
   return {
@@ -27,11 +24,11 @@ function parseCellKey(cellKey: string): {
   }
 }
 
-function buildTimetableText(timetable: TimetableData) {
+const buildTimetableText = (timetable: TimetableData) => {
   return JSON.stringify(timetable, null, 2)
 }
 
-function buildTimetableDownloadBaseName(timetable: TimetableData) {
+const buildTimetableDownloadBaseName = (timetable: TimetableData) => {
   return buildSafeFileName(timetable.title, 'timetable')
 }
 
@@ -72,9 +69,7 @@ function App() {
   const handleDownloadPng = async () => {
     const previewElement = previewRef.current
 
-    if (!previewElement) {
-      return
-    }
+    if (!previewElement) return
 
     const pngDataUrl = await toPng(previewElement, {
       cacheBust: true,
@@ -133,9 +128,7 @@ function App() {
       return updatedTimetable
     })
 
-    if (nextTimetable !== null) {
-      setEditorText(buildTimetableText(nextTimetable))
-    }
+    if (nextTimetable !== null) setEditorText(buildTimetableText(nextTimetable))
 
     setHasError(false)
   }
@@ -161,6 +154,19 @@ function App() {
 
     setHasError(false)
   }
+
+  useEffect(() => {
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+
+    window.addEventListener('beforeunload', handleBeforeUnload)
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload)
+    }
+  }, [])
 
   return (
     <main className="relative h-svh overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.18),transparent_32%),radial-gradient(circle_at_top_right,rgba(245,158,11,0.14),transparent_28%),linear-gradient(180deg,#f8fafc_0%,#eef2ff_100%)] px-4 py-4 sm:px-6 lg:px-8">

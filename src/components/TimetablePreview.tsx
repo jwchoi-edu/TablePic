@@ -44,33 +44,25 @@ const EMPTY_CELL_DRAFT: CellDraft = {
   color: DEFAULT_CELL_COLOR,
 }
 
-function previewKey(day: string, timeSlot: string) {
-  return `${day}-${timeSlot}`
-}
+const previewKey = (day: string, timeSlot: string) => `${day}-${timeSlot}`
 
-function isBlankCellDraft(draft: CellDraft) {
-  return (
-    draft.subject.trim() === '' &&
-    draft.instructor.trim() === '' &&
-    draft.time.trim() === '' &&
-    draft.classroom.trim() === '' &&
-    draft.color.toLowerCase() === DEFAULT_CELL_COLOR
-  )
-}
+const isBlankCellDraft = (draft: CellDraft) =>
+  draft.subject.trim() === '' &&
+  draft.instructor.trim() === '' &&
+  draft.time.trim() === '' &&
+  draft.classroom.trim() === '' &&
+  draft.color.toLowerCase() === DEFAULT_CELL_COLOR
 
-function isValidHexColor(value: string) {
-  return /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(value.trim())
-}
+const isValidHexColor = (value: string) =>
+  /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(value.trim())
 
-function toCellDraft(
+const toCellDraft = (
   data?: Pick<
     ScheduleData,
     'subject' | 'instructor' | 'time' | 'classroom' | 'color'
   >,
-): CellDraft {
-  if (!data) {
-    return EMPTY_CELL_DRAFT
-  }
+): CellDraft => {
+  if (!data) return EMPTY_CELL_DRAFT
 
   return {
     subject: data.subject,
@@ -81,11 +73,8 @@ function toCellDraft(
   }
 }
 
-function hasContent(value: string) {
-  return value.trim().length > 0
-}
+const hasContent = (value: string) => value.trim().length > 0
 
-// 명시적인 타입 단언으로 린트 에러 방지
 function DetailRow({
   icon: Icon,
   value,
@@ -108,7 +97,7 @@ function DetailRow({
   )
 }
 
-function isLight(color: string) {
+const isLight = (color: string) => {
   const normalizedColor = color.replace('#', '')
   const red = Number.parseInt(normalizedColor.slice(0, 2), 16)
   const green = Number.parseInt(normalizedColor.slice(2, 4), 16)
@@ -116,23 +105,19 @@ function isLight(color: string) {
   return (0.299 * red + 0.587 * green + 0.114 * blue) / 255 > 0.72
 }
 
-function getReadableTitleColor(color: string) {
-  return isLight(color) ? '#020618' : '#f8fafc' // slate-950 / slate-50
-}
+const getReadableTitleColor = (color: string) =>
+  isLight(color) ? '#020618' : '#f8fafc' // slate-950 / slate-50
 
-function getReadableDetailColor(color: string) {
-  return isLight(color) ? '#314158' : '#e2e8f0' // slate-700 / slate-200
-}
+const getReadableDetailColor = (color: string) =>
+  isLight(color) ? '#314158' : '#e2e8f0' // slate-700 / slate-200
 
-function getReadableIconColor(color: string) {
-  return isLight(color) ? '#62748e' : '#90a1b9' // slate-500 / slate-400
-}
+const getReadableIconColor = (color: string) =>
+  isLight(color) ? '#62748e' : '#90a1b9' // slate-500 / slate-400
 
-function getSafeColor(color: string) {
-  return isValidHexColor(color) ? color : DEFAULT_CELL_COLOR
-}
+const getSafeColor = (color: string) =>
+  isValidHexColor(color) ? color : DEFAULT_CELL_COLOR
 
-function createScheduleLookup(schedule: TimetableData['schedule']) {
+const createScheduleLookup = (schedule: TimetableData['schedule']) => {
   const lookup = new Map<string, ScheduleData>()
 
   for (const entry of schedule) {
@@ -163,7 +148,6 @@ function TimetableCell({
   onSaveEdit: () => void
   onDeleteEdit: () => void
 }) {
-  // 1. 빈 슬롯: bg-white/35 제거 -> 100% Solid Color인 bg-[#fcfdfe] (미세한 밝은 회색 섞인 흰색) 적용
   if (!data && !isEditing) {
     return (
       <div
@@ -191,7 +175,6 @@ function TimetableCell({
       }}
     >
       {isEditing ? (
-        // 2. 셀 편집 모달 내부: bg-white/92 제거 -> 완전한 흰색 보증을 위해 bg-[#f8fafc] (오프화이트) 계열 Solid로 매핑
         <div className="flex h-full min-h-0 flex-col gap-1 rounded-xl bg-[#f8fafc] p-2 shadow-inner">
           <input
             value={draft.subject}
@@ -349,9 +332,7 @@ export function TimetablePreview({
   }
 
   const handleSaveEdit = () => {
-    if (editingCellKey === null) {
-      return
-    }
+    if (editingCellKey === null) return
 
     onCellSave(editingCellKey, currentDraft)
 
@@ -378,9 +359,7 @@ export function TimetablePreview({
   }
 
   const handleDeleteEdit = () => {
-    if (editingCellKey === null) {
-      return
-    }
+    if (editingCellKey === null) return
 
     onCellDelete(editingCellKey)
     setEditingCellKey(null)
@@ -397,14 +376,11 @@ export function TimetablePreview({
     <section className="flex h-full min-h-0 items-center justify-center">
       <div
         ref={previewRef}
-        // 3. 메인 백그라운드: border-white/10 및 bg-slate-50/95 제거 -> 완벽히 불투명한 bg-[#f4f6f9] 및 실선 경계 처리
         className="flex h-full w-full min-h-0 flex-col rounded-2xl border border-slate-200 bg-[#f4f6f9] p-2 text-slate-900 shadow-[0_24px_48px_rgba(15,23,42,0.14)] sm:p-2.5 lg:p-3"
       >
         <div className="grid h-full min-h-0 gap-1.5 sm:gap-2 grid-cols-[42px_repeat(7,minmax(0,1fr))] grid-rows-[28px_repeat(3,minmax(0,1fr))] sm:grid-cols-[48px_repeat(7,minmax(0,1fr))] sm:grid-rows-[32px_repeat(3,minmax(0,1fr))] lg:grid-cols-[56px_repeat(7,minmax(0,1fr))] lg:grid-rows-[36px_repeat(3,minmax(0,1fr))]">
-          {/* 4. 좌상단 빈 칸: bg-white/70 제거 -> 순수 흰색 bg-white 지정 */}
           <div className="rounded-xl border border-dashed border-slate-200/80 bg-white" />
 
-          {/* 5. 요일 레이블: bg-white/85 제거 -> 순수 흰색 bg-white 지정 */}
           {DAY_ORDER.map((day) => (
             <div
               key={day}
@@ -414,7 +390,6 @@ export function TimetablePreview({
             </div>
           ))}
 
-          {/* 6. 시간대 레이블: bg-white/85 제거 -> 순수 흰색 bg-white 지정 */}
           {TIME_SLOT_ORDER.map((timeSlot) => (
             <Fragment key={timeSlot}>
               <div

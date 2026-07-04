@@ -32,9 +32,7 @@ export function JsonEditorPanel({
     const fileInput = fileInputRef.current
     const file = fileInput?.files?.[0]
 
-    if (!file) {
-      return
-    }
+    if (!file) return
 
     const reader = new FileReader()
 
@@ -44,9 +42,7 @@ export function JsonEditorPanel({
 
     reader.readAsText(file)
 
-    if (fileInput) {
-      fileInput.value = ''
-    }
+    if (fileInput) fileInput.value = ''
   }
 
   return (
@@ -85,7 +81,7 @@ export function JsonEditorPanel({
             accept=".json,application/json"
             className="hidden"
             onChange={handleFileChange}
-          />    
+          />
 
           <div className="flex min-h-0 flex-1 flex-col">
             <textarea

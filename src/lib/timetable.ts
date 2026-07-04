@@ -88,92 +88,86 @@ export const DEFAULT_TIMETABLE_TEXT = JSON.stringify(
   2,
 )
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function readStringField(record: Record<string, unknown>, key: string) {
+const readStringField = (record: Record<string, unknown>, key: string) => {
   const value = record[key]
 
-  if (typeof value !== 'string' || value.trim().length === 0) {
+  if (typeof value !== 'string' || value.trim().length === 0)
     throw new Error(`Missing or invalid string field: ${key}`)
-  }
 
   return value.trim()
 }
 
-function readLooseStringField(record: Record<string, unknown>, key: string) {
+const readLooseStringField = (record: Record<string, unknown>, key: string) => {
   const value = record[key]
 
-  if (typeof value !== 'string') {
+  if (typeof value !== 'string')
     throw new Error(`Missing or invalid string field: ${key}`)
-  }
 
   return value.trim()
 }
 
-function readOptionalStringField(record: Record<string, unknown>, key: string) {
+const readOptionalStringField = (
+  record: Record<string, unknown>,
+  key: string,
+) => {
   const value = record[key]
 
-  if (typeof value !== 'string') {
+  if (typeof value !== 'string')
     throw new Error(`Missing or invalid string field: ${key}`)
-  }
 
   return value.trim()
 }
 
-function readOptionalColorField(record: Record<string, unknown>, key: string) {
+const readOptionalColorField = (
+  record: Record<string, unknown>,
+  key: string,
+) => {
   const value = record[key]
 
-  if (typeof value !== 'string' || value.trim().length === 0) {
+  if (typeof value !== 'string' || value.trim().length === 0)
     return DEFAULT_CELL_COLOR
-  }
 
   return value.trim()
 }
 
-function isDayOfWeek(value: string): value is DayOfWeek {
-  return DAY_ORDER.includes(value as DayOfWeek)
-}
+const isDayOfWeek = (value: string): value is DayOfWeek =>
+  DAY_ORDER.includes(value as DayOfWeek)
 
-function isTimeSlot(value: string): value is TimeSlot {
-  return TIME_SLOT_ORDER.includes(value as TimeSlot)
-}
+const isTimeSlot = (value: string): value is TimeSlot =>
+  TIME_SLOT_ORDER.includes(value as TimeSlot)
 
-export function parseTimetableText(text: string): TimetableData {
+export const parseTimetableText = (text: string): TimetableData => {
   const parsedValue: unknown = JSON.parse(text)
 
-  if (!isRecord(parsedValue)) {
+  if (!isRecord(parsedValue))
     throw new Error('Timetable JSON must be an object.')
-  }
 
   const scheduleValue = parsedValue.schedule
 
-  if (!Array.isArray(scheduleValue)) {
+  if (!Array.isArray(scheduleValue))
     throw new Error('schedule must be an array.')
-  }
 
   const schedule = scheduleValue.map((entryValue, index) => {
-    if (!isRecord(entryValue)) {
+    if (!isRecord(entryValue))
       throw new Error(`schedule[${index}] must be an object.`)
-    }
 
     const dayOfWeek = readStringField(entryValue, 'day_of_week')
     const timeSlot = readStringField(entryValue, 'time_slot')
 
-    if (!isDayOfWeek(dayOfWeek)) {
+    if (!isDayOfWeek(dayOfWeek))
       throw new Error(`schedule[${index}].day_of_week is invalid.`)
-    }
 
-    if (!isTimeSlot(timeSlot)) {
+    if (!isTimeSlot(timeSlot))
       throw new Error(`schedule[${index}].time_slot is invalid.`)
-    }
 
     const dataValue = entryValue.data
 
-    if (!isRecord(dataValue)) {
+    if (!isRecord(dataValue))
       throw new Error(`schedule[${index}].data must be an object.`)
-    }
 
     return {
       day_of_week: dayOfWeek,
@@ -193,9 +187,7 @@ export function parseTimetableText(text: string): TimetableData {
 
   let title = ''
 
-  if (typeof titleValue === 'string') {
-    title = titleValue.trim()
-  }
+  if (typeof titleValue === 'string') title = titleValue.trim()
 
   return {
     title,

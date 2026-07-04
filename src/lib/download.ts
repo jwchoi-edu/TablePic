@@ -1,4 +1,4 @@
-export function buildSafeFileName(title: string, fallbackName: string) {
+export const buildSafeFileName = (title: string, fallbackName: string) => {
   const sanitizedName = title
     .trim()
     .replace(/\s+/g, '_')
@@ -9,7 +9,7 @@ export function buildSafeFileName(title: string, fallbackName: string) {
   return sanitizedName.length > 0 ? sanitizedName : fallbackName
 }
 
-export function downloadBlob(blob: Blob, fileName: string) {
+export const downloadBlob = (blob: Blob, fileName: string) => {
   const objectUrl = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
 
