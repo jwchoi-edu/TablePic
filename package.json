@@ -11,8 +11,13 @@
     "format": "biome format . --write"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.3.2",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^1.23.0",
+    "postcss": "^8.5.16",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "tailwindcss": "^4.3.2"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.2",
