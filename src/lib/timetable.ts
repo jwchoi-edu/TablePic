@@ -3,10 +3,9 @@ export type DayOfWeek = 'Sun' | 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat'
 export type TimeSlot = 'morning' | 'afternoon' | 'evening'
 
 export interface ScheduleData {
-  subject: string
+  title: string
   instructor: string
   classroom: string
-  academy: string
   time: string
   color: string
 }
@@ -59,10 +58,9 @@ export const DEFAULT_TIMETABLE_DATA: TimetableData = {
       day_of_week: 'Mon',
       time_slot: 'morning',
       data: {
-        subject: '알고리즘 정복',
+        title: '알고리즘 정복',
         instructor: '이코딩 멘토',
         classroom: 'A강의실',
-        academy: '탑코딩학원',
         time: '09:00 ~ 12:00',
         color: '#dbeafe',
       },
@@ -71,10 +69,9 @@ export const DEFAULT_TIMETABLE_DATA: TimetableData = {
       day_of_week: 'Fri',
       time_slot: 'evening',
       data: {
-        subject: '리액트 실무 프로그래밍',
+        title: '리액트 실무 프로그래밍',
         instructor: '박개발 교수',
         classroom: '102호',
-        academy: 'IT 캠퍼스',
         time: '19:00 ~ 22:00',
         color: '#dcfce7',
       },
@@ -102,18 +99,6 @@ const readStringField = (record: Record<string, unknown>, key: string) => {
 }
 
 const readLooseStringField = (record: Record<string, unknown>, key: string) => {
-  const value = record[key]
-
-  if (typeof value !== 'string')
-    throw new Error(`Missing or invalid string field: ${key}`)
-
-  return value.trim()
-}
-
-const readOptionalStringField = (
-  record: Record<string, unknown>,
-  key: string,
-) => {
   const value = record[key]
 
   if (typeof value !== 'string')
@@ -173,10 +158,9 @@ export const parseTimetableText = (text: string): TimetableData => {
       day_of_week: dayOfWeek,
       time_slot: timeSlot,
       data: {
-        subject: readLooseStringField(dataValue, 'subject'),
+        title: readLooseStringField(dataValue, 'title'),
         instructor: readLooseStringField(dataValue, 'instructor'),
         classroom: readLooseStringField(dataValue, 'classroom'),
-        academy: readOptionalStringField(dataValue, 'academy'),
         time: readLooseStringField(dataValue, 'time'),
         color: readOptionalColorField(dataValue, 'color'),
       },

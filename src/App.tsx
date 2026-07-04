@@ -93,25 +93,19 @@ function App() {
       )
 
       const nextHasContent =
-        cellValue.subject.trim().length > 0 ||
+        cellValue.title.trim().length > 0 ||
         cellValue.instructor.trim().length > 0 ||
         cellValue.time.trim().length > 0 ||
         cellValue.classroom.trim().length > 0
 
       if (nextHasContent) {
-        const currentEntry = currentTimetable.schedule.find(
-          (entry) =>
-            entry.day_of_week === dayOfWeek && entry.time_slot === timeSlot,
-        )
-
         nextSchedule.push({
           day_of_week: dayOfWeek,
           time_slot: timeSlot,
           data: {
-            subject: cellValue.subject.trim(),
+            title: cellValue.title.trim(),
             instructor: cellValue.instructor.trim(),
             classroom: cellValue.classroom.trim(),
-            academy: currentEntry?.data.academy ?? '',
             time: cellValue.time.trim(),
             color: cellValue.color,
           },

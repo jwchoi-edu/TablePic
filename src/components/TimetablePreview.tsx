@@ -27,7 +27,7 @@ interface TimetablePreviewProps {
 type CellKey = `${string}-${string}`
 
 type CellDraft = {
-  subject: string
+  title: string
   instructor: string
   time: string
   classroom: string
@@ -37,7 +37,7 @@ type CellDraft = {
 export type CellEditValue = CellDraft
 
 const EMPTY_CELL_DRAFT: CellDraft = {
-  subject: '',
+  title: '',
   instructor: '',
   time: '',
   classroom: '',
@@ -47,7 +47,7 @@ const EMPTY_CELL_DRAFT: CellDraft = {
 const previewKey = (day: string, timeSlot: string) => `${day}-${timeSlot}`
 
 const isBlankCellDraft = (draft: CellDraft) =>
-  draft.subject.trim() === '' &&
+  draft.title.trim() === '' &&
   draft.instructor.trim() === '' &&
   draft.time.trim() === '' &&
   draft.classroom.trim() === '' &&
@@ -59,13 +59,13 @@ const isValidHexColor = (value: string) =>
 const toCellDraft = (
   data?: Pick<
     ScheduleData,
-    'subject' | 'instructor' | 'time' | 'classroom' | 'color'
+    'title' | 'instructor' | 'time' | 'classroom' | 'color'
   >,
 ): CellDraft => {
   if (!data) return EMPTY_CELL_DRAFT
 
   return {
-    subject: data.subject,
+    title: data.title,
     instructor: data.instructor,
     time: data.time,
     classroom: data.classroom,
@@ -177,9 +177,9 @@ function TimetableCell({
       {isEditing ? (
         <div className="flex h-full min-h-0 flex-col gap-1 rounded-xl bg-[#f8fafc] p-2 shadow-inner">
           <input
-            value={draft.subject}
+            value={draft.title}
             onChange={(event) =>
-              onChangeDraft({ ...draft, subject: event.target.value })
+              onChangeDraft({ ...draft, title: event.target.value })
             }
             placeholder="과목명"
             className="w-full border-0 bg-transparent p-0 text-sm font-extrabold leading-tight text-slate-950 outline-none placeholder:text-slate-400 sm:text-[15px]"
@@ -269,7 +269,7 @@ function TimetableCell({
                 className="wrap-break-word text-sm font-extrabold leading-tight sm:text-[15px] lg:text-base"
                 style={{ color: getReadableTitleColor(safeColor) }}
               >
-                {displayData.subject}
+                {displayData.title}
               </p>
             </div>
 
