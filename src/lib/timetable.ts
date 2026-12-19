@@ -53,30 +53,7 @@ export const TIME_SLOT_LABELS: Record<TimeSlot, string> = {
 
 export const DEFAULT_TIMETABLE_DATA: TimetableData = {
   title: '주간 시간표',
-  schedule: [
-    {
-      day_of_week: 'Mon',
-      time_slot: 'morning',
-      data: {
-        title: '알고리즘 정복',
-        instructor: '이코딩 멘토',
-        classroom: 'A강의실',
-        time: '09:00 ~ 12:00',
-        color: '#dbeafe',
-      },
-    },
-    {
-      day_of_week: 'Fri',
-      time_slot: 'evening',
-      data: {
-        title: '리액트 실무 프로그래밍',
-        instructor: '박개발 교수',
-        classroom: '102호',
-        time: '19:00 ~ 22:00',
-        color: '#dcfce7',
-      },
-    },
-  ],
+  schedule: [],
 }
 
 export const DEFAULT_TIMETABLE_TEXT = JSON.stringify(
